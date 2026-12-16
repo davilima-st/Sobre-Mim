@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="styles.css" />
+    <title>Meu Portifólio</title>
+  </head>
+
+  <body>
+    <div class="particulas"></div>
+
+    <nav class="navegacao">
+      <ul class="menu">
+        <li>
+          <a href="#inicio" class="menu-link">Início</a>
+        </li>
+        <li>
+          <a href="#sobre" class="menu-link">Sobre</a>
+        </li>
+        <li>
+          <a href="#projetos" class="menu-link">Projetos</a>
+        </li>
+        <li>
+          <a href="#contato" class="menu-link">Contato</a>
+        </li>
+      </ul>
+    </nav>
+
+    <main id="inicio" class="cabecalho">
+      <img
+        src="./img/davi.jpeg"
+        alt="Foto de Davi de Lima"
+        class="foto-perfil"
+      />
+      <h1>Davi de Lima</h1>
+      <p class="cabecalho-sub-titulo">Desenvolvedor Front End</p>
+    </main>
+
+    <section id="sobre" class="sobre">
+      <h2 class="sobre-titulo">Sobre Mim</h2>
+      <div class="sobre-caixa">
+        <p class="sobre-paragrafo">
+          Atualmente curso Análise e Desenvolvimento de Sistemas, na
+          Universidade Estácio de Sá, e estou em constante evolução na área da
+          programação. Gosto de transformar ideias em projetos, criar
+          interfaces e resolver problemas através do código. Tenho interesse em
+          desenvolvimento web e estou sempre buscando aprender novas
+          tecnologias, aprimorar minhas habilidades e evoluir como desenvolvedor
+          a cada projeto.
+        </p>
+      </div>
+    </section>
+
+    <section id="projetos" class="projetos">
+      <h2 class="projetos-titulo">Meus Projetos</h2>
+      <div class="projetos-caixa">
+        <div class="projetos-card">
+          <img
+            src="./img/projeto1.png"
+            alt="Projeto 1"
+            class="projetos-imagem"
+          />
+          <div class="caixa-textos-projeto">
+            <h3 class="info-projetos">Cafeteria</h3>
+            <p class="paragrafo-projetos">
+              Cafeteria Virtual completo e design responsivo , para pessoas
+              conhecerem mais do trabalho
+            </p>
+          </div>
+        </div>
+
+        <div class="projetos-card">
+          <img
+            src="./img/projeto2.png"
+            alt="Projeto 1"
+            class="projetos-imagem"
+          />
+          <div class="caixa-textos-projeto">
+            <h3 class="info-projetos">Serviço de Streaming</h3>
+            <p class="paragrafo-projetos">
+              Primeiro Site que fiz , uma mini cópia da Netflix
+            </p>
+          </div>
+        </div>
+
+        <div class="projetos-card">
+          <img
+            src="./img/projeto3.png"
+            alt="Projeto 1"
+            class="projetos-imagem"
+          />
+          <div class="caixa-textos-projeto">
+            <h3 class="info-projetos">Barbearia</h3>
+            <p class="paragrafo-projetos">
+              Eu e um pequeno grupo de estudantes da Estácio, desenvolvemos essa landing Page com o tema "Barbearia"
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contato" class="contatos">
+      <h2 class="contatos-titulo">Entre em Contato</h2>
+      <form
+        class="formulario-contato"
+        id="formulario"
+        onsubmit="enviarWhats(event)"
+      >
+        <div class="grupo-form">
+          <input placeholder="Nome" class="campo-form" id="nome" />
+        </div>
+        <div class="grupo-form">
+          <textarea
+            class="campo-form"
+            placeholder="Digite sua mensagem"
+            rows="6"
+            id="mensagem"
+          ></textarea>
+        </div>
+        <button type="submit" class="botao-form">Enviar WhatsApp</button>
+      </form>
+    </section>
+
+    <script>
+      function enviarWhats(event) {
+        event.preventDefault();
+
+        const nome = document.getElementById("nome").value;
+        const mensagem = document.getElementById("mensagem").value;
+        const telefone = "5521975932141";
+
+        const texto = `Olá! Me chamo ${nome}, ${mensagem}`;
+        const msgFormatada = encodeURIComponent(texto);
+
+        const url = `https://wa.me/${telefone}?text=${msgFormatada}`;
+
+        window.open(url, "_blank");
+      }
+    </script>
+  </body>
+</html>
